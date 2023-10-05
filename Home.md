@@ -5,7 +5,7 @@ Truth be told, I was playing around with a model describing "fire" (or certain a
 It probably makes sense to go through this in the order of steps you would take if you knew your way beforehand:
 * [What do I want to model?](https://github.com/mschlegel81/burning-differential-equations/wiki/What-do-I-want-to-model%3F)
 * [So you have a PDE now...](https://github.com/mschlegel81/burning-differential-equations/wiki/So-you-have-a-PDE-now...)
-* Spatial discretizations
+* [Spatial Discretizations](https://github.com/mschlegel81/burning-differential-equations/wiki/Spatial-discretizations)
 * Time integration methods
 * Practical considerations
 * Polishing the output: image scaling
