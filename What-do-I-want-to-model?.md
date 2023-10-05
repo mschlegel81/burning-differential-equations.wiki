@@ -27,11 +27,11 @@ This being said, the chemistry can be written as:
 
 d _food_/dt = |_food_| * (GROW_BACK_FACTOR * (1 - _food_/FOOD_CAP) - _fire_ * CONSUMPTION_SPEED)
 
-d _fire_/dt = 0 if DIE_THRESHOLD < _food_ < GROWTH_THRESHOLD
+d _fire_/dt = 0 **if** DIE_THRESHOLD < _food_ < GROWTH_THRESHOLD
 
-d _fire_/dt = GROWTH_SPEED * (_food_ - GROWTH_THRESHOLD) * |_fire_| * (1 - _fire_/FIRE_CAP) if _food_ >= GROWTH_THRESHOLD
+d _fire_/dt = GROWTH_SPEED * (_food_ - GROWTH_THRESHOLD) * |_fire_| * (1 - _fire_/FIRE_CAP) **if** _food_ >= GROWTH_THRESHOLD
 
-d _fire_/dt = DIE_SPEED (_food_ - DIE_THRESHOLD) * _fire_ 
+d _fire_/dt = DIE_SPEED (_food_ - DIE_THRESHOLD) * _fire_ **if** _food_ <= DIE_THRESHOLD
 
 Note that the absolute values |_x_| ocurring in the equations are only necessary for introducing a "soft cap" to non-negative values.
 The caps are constant at 10, while the remaining parameters are "free", but should always be positive.
