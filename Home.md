@@ -6,6 +6,6 @@ It probably makes sense to go through this in the order of steps you would take 
 * [What do I want to model?](https://github.com/mschlegel81/burning-differential-equations/wiki/What-do-I-want-to-model%3F)
 * [So you have a PDE now...](https://github.com/mschlegel81/burning-differential-equations/wiki/So-you-have-a-PDE-now...)
 * [Spatial Discretizations](https://github.com/mschlegel81/burning-differential-equations/wiki/Spatial-discretizations)
-* Time integration methods
+* [Time integration methods](https://github.com/mschlegel81/burning-differential-equations/wiki/Time-integration-methods)
 * Practical considerations
 * Polishing the output: image scaling
