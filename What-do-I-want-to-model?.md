@@ -12,8 +12,48 @@ For a practical implementation if even makes sense to retain this separation in 
 
 ## Chemistry
 
-TBD
+The following basic Ideas go into the chemistry equations:
+* Food should (re-)grow; independent from fire
+* Fire should grow if food exceeds a certain threshold. Growth should be proportional to fire and to the difference to the "growth-threshold"
+* Food and fire should both stay below a certain "cap".
+  * _**What did not work well:**_  Enforcing the cap from the outside, i.e. capping the values in each time step. Enforced capping introduces additional nonlinearities which makes the system more difficult to solve.
+  * Solution: Use logistic growth instead
+* Food and fire should always be non-negative
+  * _**What did not work well:**_  Enforcing the cap from the outside, i.e. capping the values in each time step.
+  * Solution: Tweak the chemistry equations, so that negative values always lead to more growth, not to an escape to negative infinity. While this does not actually prevent negative values from ocurring, it solves the problem of "explosion into negative infinity".
+* Fire should shrink if food is below a certain threshold. Shrinking should be proportional to fire and to the difference to the "die-threshold"
+
+This being said, the chemistry can be written as:
+
+d _food_/dt = |_food_| * (GROW_BACK_FACTOR * (1 - _food_/FOOD_CAP) - _fire_ * CONSUMPTION_SPEED)
+
+d _fire_/dt = 0 if DIE_THRESHOLD < _food_ < GROWTH_THRESHOLD
+
+d _fire_/dt = GROWTH_SPEED * (_food_ - GROWTH_THRESHOLD) * |_fire_| * (1 - _fire_/FIRE_CAP) if _food_ >= GROWTH_THRESHOLD
+
+d _fire_/dt = DIE_SPEED (_food_ - DIE_THRESHOLD) * _fire_ 
+
+Note that the absolute values |_x_| ocurring in the equations are only necessary for introducing a "soft cap" to non-negative values.
+The caps are constant at 10, while the remaining parameters are "free", but should always be positive.
+
+This leaves us with 6 free parameters for the chemistry:
+* Food related:
+  * GROW_BACK_FACTOR
+  * CONSUMPTION_SPEED
+* Fire related:
+  * GROWTH_SPEED
+  * DIE_SPEED
+  * GROWTH_THRESHOLD
+  * DIE_THRESHOLD
 
 ## Transport
 
-TBD
+The idea for transport is simple: fire should move along the food gradient, food should move along the fire gradient.
+
+In other words:
+
+d _food_ / dt = FOOD_SPEED * grad(_fire_) * d _food_ / dx
+
+d _fire_ / dt = FIRE_SPEED * grad(_food_) * d _fire_ / dx
+
+This leads to two free parameters for the transport equation, namely the "speeds" (which are actually more like speed factors...).
